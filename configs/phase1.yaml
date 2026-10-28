@@ -1,0 +1,42 @@
+# پیکربندی فاز ۱ — زیرمجموعه‌ی داده و پارامترهای ممیزی/EDA
+# این فایل قبل از هر مدل‌سازی ثبت شده و تغییر نمی‌کند (بخش ۲ دستورالعمل).
+
+dataset:
+  service: yellow                 # تاکسی زرد
+  months: ["2019-01", "2019-02", "2019-03"]
+  raw_dir: data/raw
+  processed_dir: data/processed
+  zone_lookup: data/raw/taxi_zone_lookup.csv
+
+# منبع رسمی: https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page
+# نسخه‌ی رسمی فعلی (parquet):
+#   https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_YYYY-MM.parquet
+# نسخه‌ی پشتیبان CSV همان فایل‌ها (آرشیو DataTalksClub، برای وقتی که دسترسی به cloudfront نیست):
+#   https://github.com/DataTalksClub/nyc-tlc-data/releases/download/yellow/yellow_tripdata_YYYY-MM.csv.gz
+sources:
+  tlc_parquet: "https://d37ci6vzurychx.cloudfront.net/trip-data/{service}_tripdata_{month}.parquet"
+  mirror_csv: "https://github.com/DataTalksClub/nyc-tlc-data/releases/download/{service}/{service}_tripdata_{month}.csv.gz"
+  zone_lookup_tlc: "https://d37ci6vzurychx.cloudfront.net/misc/taxi_zone_lookup.csv"
+  zone_lookup_mirror: "https://github.com/DataTalksClub/nyc-tlc-data/releases/download/misc/taxi_zone_lookup.csv"
+
+processing:
+  chunksize: 1000000              # تعداد ردیف هر chunk هنگام خواندن CSV
+  sample_fraction: 0.02           # نمونه‌ی تصادفی سطح سفر برای نمودارهای توزیعی (~۴۵۰ هزار سفر)
+  seed: 402109742
+
+# آستانه‌های «رکورد ناممکن/مشکوک» — فقط برای شمارش در ممیزی؛ حذف نهایی در فاز ۲ تصمیم‌گیری می‌شود
+audit:
+  max_trip_minutes: 180           # سفر بیش از ۳ ساعت مشکوک است
+  max_trip_miles: 100
+  max_speed_mph: 80
+  max_fare: 500
+  max_passengers: 6
+
+# طرح تقسیم زمانی (برای خط مبنا در فاز ۱ و مدل‌سازی در فاز ۳)
+split:
+  train_start: "2019-01-08"       # هفته‌ی اول ژانویه فقط برای ساخت lag (و تعطیلات سال نو)
+  train_end:   "2019-02-28"
+  val_start:   "2019-03-01"
+  val_end:     "2019-03-15"
+  test_start:  "2019-03-16"
+  test_end:    "2019-03-31"

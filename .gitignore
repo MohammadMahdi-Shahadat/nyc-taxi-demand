@@ -1,0 +1,22 @@
+# داده‌های بزرگ داخل مخزن نمی‌روند (بخش ۱۱ دستورالعمل پروژه)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/raw/SHA256SUMS.txt
+
+# پایتون
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# فایل‌های واسط ساخت گزارش
+reports/phase1/build/
+
+# سیستم‌عامل / ویرایشگر
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
