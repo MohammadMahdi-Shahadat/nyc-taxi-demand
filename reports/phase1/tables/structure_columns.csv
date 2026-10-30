@@ -1,0 +1,19 @@
+column,dtype_as_read,example
+VendorID,int64,1
+tpep_pickup_datetime,str,2019-01-01 00:46:40
+tpep_dropoff_datetime,str,2019-01-01 00:53:20
+passenger_count,int64,1
+trip_distance,float64,1.5
+RatecodeID,int64,1
+store_and_fwd_flag,string,N
+PULocationID,int64,151
+DOLocationID,int64,239
+payment_type,int64,1
+fare_amount,float64,7.0
+extra,float64,0.5
+mta_tax,float64,0.5
+tip_amount,float64,1.65
+tolls_amount,float64,0.0
+improvement_surcharge,float64,0.3
+total_amount,float64,9.95
+congestion_surcharge,float64,nan

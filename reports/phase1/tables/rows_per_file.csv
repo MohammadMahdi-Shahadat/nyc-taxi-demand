@@ -1,0 +1,4 @@
+file,month,rows
+yellow_tripdata_2019-01.csv.gz,2019-01,7667792
+yellow_tripdata_2019-02.csv.gz,2019-02,7019375
+yellow_tripdata_2019-03.csv.gz,2019-03,7832545
