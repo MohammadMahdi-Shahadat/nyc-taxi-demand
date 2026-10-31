@@ -1,0 +1,17 @@
+split,baseline,scope,MAE,RMSE,wMAPE_pct
+val,seasonal_naive,all_zones,5.987,20.124,14.432
+val,seasonal_naive,top20_zones,38.463,59.858,11.713
+val,seasonal_naive,other_zones,3.292,11.885,18.622
+val,seasonal_naive,citywide_total,720.083,1111.664,6.65
+val,zone_how_mean,all_zones,5.195,18.13,12.523
+val,zone_how_mean,top20_zones,34.263,54.434,10.434
+val,zone_how_mean,other_zones,2.783,10.492,15.742
+val,zone_how_mean,citywide_total,681.72,1071.466,6.296
+test,seasonal_naive,all_zones,6.275,21.275,16.219
+test,seasonal_naive,top20_zones,41.382,64.69,13.572
+test,seasonal_naive,other_zones,3.361,11.954,20.255
+test,seasonal_naive,citywide_total,656.685,1042.18,6.504
+test,zone_how_mean,all_zones,6.032,20.516,15.592
+test,zone_how_mean,top20_zones,42.541,65.244,13.952
+test,zone_how_mean,other_zones,3.002,10.128,18.091
+test,zone_how_mean,citywide_total,695.516,911.548,6.888
