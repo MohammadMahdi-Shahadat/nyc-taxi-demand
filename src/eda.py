@@ -358,6 +358,43 @@ def spatial_figures(hz, od, zones, fig_dir, tables_dir):
     save(fig, fig_dir / "fig17_zone_daily.png")
 
 
+# ----------------------------------------------------------------------------- جریان داده
+def data_flow_figure(fig_dir):
+    """نمودار ساده‌ی اجزای داده و مسیر پردازش فاز ۱."""
+    from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
+    fig, ax = plt.subplots(figsize=(12, 4.6))
+    ax.set_xlim(0, 12)
+    ax.set_ylim(0, 4.6)
+    ax.axis("off")
+
+    def box(x, y, w, h, text, color):
+        ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.05", fc=color, ec="#333", lw=1))
+        ax.text(x + w / 2, y + h / 2, text, ha="center", va="center", fontsize=8.5)
+
+    def arrow(x1, y1, x2, y2):
+        ax.add_patch(FancyArrowPatch((x1, y1), (x2, y2), arrowstyle="-|>", mutation_scale=12, color="#333", lw=1))
+
+    box(0.2, 2.6, 2.6, 1.6, "TLC yellow trip records\n3 monthly files (2019-01..03)\n22.5M rows x 18 columns\n1 row = 1 trip", "#dbe9f6")
+    box(0.2, 0.4, 2.6, 1.2, "taxi_zone_lookup.csv\n265 rows: LocationID ->\nZone, Borough\n(also joined in EDA)", "#dbe9f6")
+    box(3.6, 1.6, 2.4, 1.9, "src/audit.py\nchunked pass (1M rows)\nparse timestamps,\nderive duration & speed,\nquality flags, hashes", "#fde9c9")
+    box(6.9, 3.2, 2.3, 1.1, "hourly_zone_counts\n(pickup_hour, PULocationID)\n302k rows", "#e2f0d9")
+    box(6.9, 1.85, 2.3, 1.1, "od_pairs\n(PU zone, DO zone)\n41.6k rows", "#e2f0d9")
+    box(6.9, 0.5, 2.3, 1.1, "sample_trips (2%)\n450k trips, all columns\n+ derived + flags", "#e2f0d9")
+    box(10.0, 2.6, 1.9, 1.5, "src/eda.py\nfigures + tables\n(temporal, spatial)", "#f6dbe9")
+    box(10.0, 0.6, 1.9, 1.5, "src/baseline.py\ndense grid\n2160 h x 261 zones", "#f6dbe9")
+    arrow(2.8, 3.4, 3.6, 2.9)
+    arrow(2.8, 1.0, 3.6, 2.2)
+    arrow(6.0, 2.9, 6.9, 3.7)
+    arrow(6.0, 2.5, 6.9, 2.4)
+    arrow(6.0, 2.1, 6.9, 1.1)
+    arrow(9.2, 3.7, 10.0, 3.4)
+    arrow(9.2, 2.4, 10.0, 3.1)
+    arrow(9.2, 1.0, 10.0, 2.8)
+    arrow(9.2, 3.6, 10.0, 1.5)
+    ax.set_title("Phase-1 data flow: raw files -> one chunked audit pass -> small aggregates -> EDA / baselines", fontsize=10)
+    save(fig, fig_dir / "fig00_data_flow.png")
+
+
 # ----------------------------------------------------------------------------- کیفیت
 def quality_figure(tables_dir, fig_dir):
     flags = pd.read_csv(tables_dir / "quality_flags.csv", index_col=0)
@@ -379,6 +416,8 @@ def main():
     hz, od, sample, zones = load_inputs(cfg)
     with open(tables_dir / "categorical_counts.json", encoding="utf-8") as f:
         cat_counts = json.load(f)
+    print("نمودار جریان داده")
+    data_flow_figure(fig_dir)
     print("شکل‌های زمانی")
     temporal_figures(hz, fig_dir, tables_dir)
     print("شکل‌های تک‌متغیره")
