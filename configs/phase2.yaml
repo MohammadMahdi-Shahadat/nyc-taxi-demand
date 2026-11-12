@@ -1,0 +1,39 @@
+# پیکربندی فاز ۲ — پاک‌سازی، مهندسی ویژگی و کشف الگو
+# زیرمجموعه‌ی داده، آستانه‌های ممیزی و تقسیم زمانی از configs/phase1.yaml ارث برده می‌شود و تغییر نمی‌کند.
+
+inherits: phase1
+
+cleaning:
+  # قواعد «حداقلی»: فقط چیزهایی که روی تعریف هدف (تعداد سفر شروع‌شده از ناحیه‌ی z در ساعت h) اثر دارند
+  minimal:
+    drop_outside_window: true        # زمان شروع خارج از ۱ ژانویه تا ۳۱ مارس ۲۰۱۹
+    drop_unknown_pu_zone: true       # PULocationID در {264, 265}
+    drop_exact_duplicates: true      # ردیف‌های کاملاً تکراری
+  # قواعد «سخت‌گیرانه»: علاوه بر بالا، حذف همه‌ی رکوردهای با مشکل فیزیکی (تحلیل حساسیت)
+  strict:
+    drop_hard_problems: true         # مدت ≤ ۰ یا > max_trip_minutes، مسافت ≤ ۰ یا > max_trip_miles،
+                                     # سرعت > max_speed_mph، کرایه ≤ ۰   (آستانه‌ها از phase1.yaml)
+
+grid:
+  start: "2019-01-01 00:00"
+  end:   "2019-03-31 23:00"
+  missing_hours: ["2019-03-10 02:00"]   # تغییر ساعت تابستانی: این ساعت وجود ندارد (NaN، نه صفر)
+
+features:
+  horizon_hours: 24                 # هیچ ویژگی‌ای نباید به کمتر از ۲۴ ساعت قبل از ساعت هدف نگاه کند
+  lags: [24, 48, 72, 168, 336]
+  rolling_mean_windows: [24, 168]   # میانگین پنجره‌ای که در ساعت t-24 تمام می‌شود
+  same_hour_weeks: 4                # میانگین همان ساعتِ هفته در ۴ هفته‌ی قبل
+  holidays: ["2019-01-01", "2019-01-21", "2019-02-18"]   # سال نو، مارتین لوتر کینگ، روز رؤسای جمهور
+  min_zone_mean_trips_per_hour: 1.0 # نواحی کم‌تقاضاتر از این برای پروفایل/خوشه‌بندی به گروه «کم‌تقاضا» می‌روند
+
+clustering:
+  k_range: [2, 10]
+  n_seeds: 20
+  subsample_fraction: 0.7
+  n_subsamples: 20
+  n_pca_components: 10
+
+anomaly:
+  residual_z_threshold: 4.0
+  top_n: 25

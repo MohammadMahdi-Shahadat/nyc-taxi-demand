@@ -1,0 +1,7 @@
+variant,rule,rows_dropped,pct
+minimal,outside_window,800,0.0036
+minimal,unknown_pu_zone,294726,1.3087
+minimal,exact_duplicate,45,0.0002
+minimal,TOTAL_KEPT,22224141,98.6875
+strict,hard_problem,232473,1.0323
+strict,TOTAL_KEPT,21991668,97.6552
