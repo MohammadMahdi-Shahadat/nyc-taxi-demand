@@ -1,0 +1,8 @@
+test,mean,min,max,count
+method_ward,0.632,0.632,0.632,1
+period_full_3_months,1.0,1.0,1.0,1
+scaling_log_counts,0.339,0.339,0.339,1
+scaling_share,1.0,1.0,1.0,1
+scaling_zscore,0.875,0.875,0.875,1
+seed,0.915,0.725,1.0,20
+subsample_days,0.967,0.825,1.0,20
