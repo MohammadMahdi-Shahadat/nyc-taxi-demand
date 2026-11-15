@@ -1,0 +1,26 @@
+pickup_hour,PULocationID,z,y,expected,Zone,in_train,date,note,direction
+2019-01-01 03:00:00,148,135.82,616.0,17.62,Lower East Side,False,2019-01-01,سال نو,spike
+2019-01-01 03:00:00,79,117.31,873.0,48.38,East Village,False,2019-01-01,سال نو,spike
+2019-01-01 02:00:00,148,111.22,556.0,26.12,Lower East Side,False,2019-01-01,سال نو,spike
+2019-01-01 04:00:00,148,101.37,430.0,18.25,Lower East Side,False,2019-01-01,سال نو,spike
+2019-01-01 02:00:00,263,97.26,374.0,21.62,Yorkville West,False,2019-01-01,سال نو,spike
+2019-01-01 02:00:00,137,95.42,218.0,14.38,Kips Bay,False,2019-01-01,سال نو,spike
+2019-01-01 02:00:00,170,93.24,459.0,25.25,Murray Hill,False,2019-01-01,سال نو,spike
+2019-01-01 02:00:00,141,92.61,315.0,18.0,Lenox Hill West,False,2019-01-01,سال نو,spike
+2019-01-01 03:00:00,170,89.63,307.0,13.88,Murray Hill,False,2019-01-01,سال نو,spike
+2019-01-01 01:00:00,263,87.32,467.0,24.38,Yorkville West,False,2019-01-01,سال نو,spike
+2019-01-01 02:00:00,255,86.12,88.0,1.88,Williamsburg (North Side),False,2019-01-01,سال نو,spike
+2019-01-01 02:00:00,239,79.7,287.0,11.75,Upper West Side South,False,2019-01-01,سال نو,spike
+2019-01-01 03:00:00,90,79.45,259.0,17.12,Flatiron,False,2019-01-01,سال نو,spike
+2019-01-01 01:00:00,238,78.82,322.0,18.38,Upper West Side North,False,2019-01-01,سال نو,spike
+2019-01-01 01:00:00,107,78.58,610.0,40.38,Gramercy,False,2019-01-01,سال نو,spike
+2019-01-01 01:00:00,237,76.94,507.0,24.88,Upper East Side South,False,2019-01-01,سال نو,spike
+2019-01-01 02:00:00,164,74.94,512.0,36.75,Midtown South,False,2019-01-01,سال نو,spike
+2019-01-01 02:00:00,231,74.42,284.0,15.88,TriBeCa/Civic Center,False,2019-01-01,سال نو,spike
+2019-01-01 03:00:00,113,69.45,156.0,7.5,Greenwich Village North,False,2019-01-01,سال نو,spike
+2019-01-01 01:00:00,143,69.4,180.0,6.0,Lincoln Square West,False,2019-01-01,سال نو,spike
+2019-01-01 04:00:00,255,69.25,70.0,0.75,Williamsburg (North Side),False,2019-01-01,سال نو,spike
+2019-01-01 01:00:00,256,68.47,77.0,4.38,Williamsburg (South Side),False,2019-01-01,سال نو,spike
+2019-01-01 04:00:00,246,66.9,216.0,8.25,West Chelsea/Hudson Yards,False,2019-01-01,سال نو,spike
+2019-01-01 03:00:00,144,65.33,250.0,11.25,Little Italy/NoLiTa,False,2019-01-01,سال نو,spike
+2019-01-01 02:00:00,48,62.97,686.0,69.0,Clinton East,False,2019-01-01,سال نو,spike

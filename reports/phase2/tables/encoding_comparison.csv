@@ -1,0 +1,17 @@
+features,encoding,model,n_columns,MAE,RMSE,wMAPE_pct,fit_seconds
+calendar+zone,numeric,ridge,5,22.685,70.374,54.53,0.07
+calendar+zone,numeric,hist_gbm,5,7.962,26.63,19.138,3.303
+calendar+zone,cyclic,ridge,7,21.398,68.713,51.437,0.043
+calendar+zone,cyclic,hist_gbm,7,8.107,27.957,19.486,3.197
+calendar+zone,onehot_hour_dow,ridge,34,20.731,66.964,49.831,0.174
+calendar+zone,onehot_hour_dow,hist_gbm,34,10.087,35.613,24.246,7.317
+calendar+zone,onehot_hour_of_week,ridge,171,20.216,65.65,48.594,1.25
+calendar+zone,onehot_hour_of_week,hist_gbm,171,12.435,43.766,29.89,31.152
+calendar+zone+history,numeric,ridge,10,24.387,272.82,58.62,0.052
+calendar+zone+history,numeric,hist_gbm,10,5.115,17.091,12.295,3.392
+calendar+zone+history,cyclic,ridge,12,22.124,222.166,53.181,0.053
+calendar+zone+history,cyclic,hist_gbm,12,5.078,16.987,12.207,3.729
+calendar+zone+history,onehot_hour_dow,ridge,39,20.37,191.557,48.964,0.232
+calendar+zone+history,onehot_hour_dow,hist_gbm,39,5.183,17.47,12.46,8.777
+calendar+zone+history,onehot_hour_of_week,ridge,176,19.733,190.473,47.434,1.234
+calendar+zone+history,onehot_hour_of_week,hist_gbm,176,5.258,17.769,12.639,33.702
