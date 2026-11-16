@@ -1,4 +1,4 @@
 cluster,n_zones,total_trips_per_hour,median_weekday_peak,median_weekend_peak,mean_night_share,share_manhattan,top_zones,cluster_name
-0,56,8975.682,18.0,13.0,0.064,0.821,Battery Park | Battery Park City | Bloomingdale | Boerum Hill | Central Harlem,core/commercial (evening peak)
-1,44,358.239,7.0,9.0,0.073,0.136,Astoria | Baisley Park | Bay Ridge | Briarwood/Jamaica Hills | Brooklyn Heights,residential/commuter (morning peak)
-2,17,1002.9,22.0,1.0,0.241,0.471,Alphabet City | Bedford | Bushwick South | East Village | East Williamsburg,nightlife (late-night peak)
+0,56,8975.682,18.0,13.0,0.064,0.821,Upper East Side South | Upper East Side North | Midtown Center | Midtown East | Penn Station/Madison Sq West,core/commercial (evening peak)
+1,44,358.239,7.0,9.0,0.073,0.136,Yorkville East | East Harlem North | Stuy Town/Peter Cooper Village | Central Harlem North | Sunnyside,residential/commuter (morning peak)
+2,17,1002.9,22.0,1.0,0.241,0.471,East Village | West Village | Greenwich Village South | Lower East Side | Meatpacking/West Village West,nightlife (late-night peak)

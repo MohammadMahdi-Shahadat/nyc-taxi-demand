@@ -248,7 +248,8 @@ def main():
     zsum["weekday_peak_hour"] = wd_peak
     zsum["weekend_peak_hour"] = we_peak
     zsum["night_share_0_3"] = night
-    zsum.sort_values(["cluster", "mean_trips_per_hour"], ascending=[True, False]).round(4).to_csv(tables / "zone_cluster_assignments.csv")
+    zsum = zsum.sort_values(["cluster", "mean_trips_per_hour"], ascending=[True, False])
+    zsum.round(4).to_csv(tables / "zone_cluster_assignments.csv")
     summary = zsum.groupby("cluster").agg(n_zones=("Zone", "size"), total_trips_per_hour=("mean_trips_per_hour", "sum"),
                                           median_weekday_peak=("weekday_peak_hour", "median"),
                                           median_weekend_peak=("weekend_peak_hour", "median"),
