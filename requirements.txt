@@ -4,3 +4,5 @@ matplotlib>=3.7
 seaborn>=0.12
 scipy>=1.10
 pyyaml>=6.0
+scikit-learn>=1.3
+# برای ساخت PDF گزارش: markdown, playwright (+ playwright install chromium)

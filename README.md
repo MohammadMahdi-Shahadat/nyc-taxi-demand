@@ -14,7 +14,7 @@ TLC در ساعت‌های `t+1` تا `t+24` چقدر است؟ (داده: تاک
 | فاز | موضوع | وضعیت | خروجی |
 |---|---|---|---|
 | ۱ | فهم مسئله، شناخت داده، کیفیت و EDA | تحویل‌شده (tag: `phase-1`) | [`reports/phase1.pdf`](reports/phase1.pdf) |
-| ۲ | آماده‌سازی داده، مهندسی ویژگی، کشف الگو | — | |
+| ۲ | آماده‌سازی داده، مهندسی ویژگی، کشف الگو | تحویل‌شده (tag: `phase-2`) | [`reports/phase2.pdf`](reports/phase2.pdf) |
 | ۳ | مدل‌سازی پیش‌بینانه و طراحی آزمایش | — | |
 | ۴ | تفسیرپذیری، تحلیل توسعه‌یافته، تصمیم‌گیری | — | |
 | ۵ | استحکام، مطالعه‌ی موردی، نسخه‌ی نهایی | — | |
@@ -26,6 +26,7 @@ README.md
 PROJECT_CARD.md             ثبت مسئله (۱۴ بند دستورالعمل)
 AI_USAGE.md                 استفاده از ابزارهای هوش مصنوعی
 configs/phase1.yaml         زیرمجموعه‌ی داده، seed، آستانه‌های ممیزی، تقسیم زمانی
+configs/phase2.yaml         قواعد پاک‌سازی، ویژگی‌ها، خوشه‌بندی، ناهنجاری (ارث‌بری از phase1)
 data/README.md              منبع داده و نحوه‌ی دریافت (خود داده در مخزن نیست)
 data/raw/SHA256SUMS.txt     checksum فایل‌های خام استفاده‌شده
 src/
@@ -34,11 +35,16 @@ src/
   audit.py                  گذر تکه‌تکه روی ۲۲٫۵ میلیون ردیف: ممیزی کیفیت، جدول‌های تجمیعی، نمونه‌ی ۲٪
   eda.py                    شکل‌ها و جدول‌های تحلیل اکتشافی
   baseline.py               خط مبناها روی تقسیم زمانی
+  preprocess.py             (فاز ۲) زنجیره‌ی پاک‌سازی: دو نسخه‌ی حداقلی/سخت‌گیرانه، آماره‌های ناحیه‌ای از آموزش
+  cluster_zones.py          (فاز ۲) PCA و k-means روی پروفایل ۱۶۸ساعته‌ی نواحی، انتخاب k، پایداری
+  features.py               (فاز ۲) جدول متراکم، تقسیم زمانی، ۳۲ ویژگی ضدنشت، پارامترهای مقیاس‌بندی
+  compare_encodings.py      (فاز ۲) مقایسه‌ی نمایش عددی / سینوس‌کسینوس / one-hot زمان
+  anomaly_candidates.py     (فاز ۲) خوشه‌بندی روزها و نامزدهای ناهنجاری
   build_report.py           Markdown فارسی → PDF
-figures/phase1/             شکل‌های فاز ۱ (fig00 تا fig19)
-reports/phase1/phase1.md    متن گزارش فاز ۱
-reports/phase1/tables/      جدول‌های عددی که اعداد گزارش از آن‌ها آمده
+figures/phase{1,2}/         شکل‌های هر فاز
+reports/phase{1,2}/         متن Markdown گزارش و جدول‌های عددی هر فاز (tables/)
 reports/phase1.pdf          گزارش فاز ۱
+reports/phase2.pdf          گزارش فاز ۲
 requirements.txt
 ```
 
@@ -52,6 +58,19 @@ python -m src.eda                    # figures/phase1
 python -m src.baseline               # reports/phase1/tables/baseline_results.csv
 python -m src.build_report phase1    # reports/phase1.pdf  (نیاز به: pip install markdown playwright && playwright install chromium)
 ```
+
+## اجرا (فاز ۲)
+
+```bash
+python -m src.preprocess             # ~۲ دقیقه؛ data/processed/phase2/
+python -m src.cluster_zones          # PCA + k-means + پایداری؛ figures/phase2
+python -m src.features               # features_{train,val,test}.csv.gz + feature_list.csv
+python -m src.compare_encodings      # ~۳ دقیقه؛ encoding_comparison.csv
+python -m src.anomaly_candidates     # خوشه‌بندی روزها، نامزدهای ناهنجاری
+python -m src.build_report phase2    # reports/phase2.pdf
+```
+
+`src.preprocess` به خروجی `src.audit` فاز ۱ (نمونه‌ی ۲٪) هم نیاز دارد؛ ترتیب کامل: فاز ۱ سپس فاز ۲.
 
 همه‌ی اسکریپت‌ها از ریشه‌ی مخزن و با `python -m` اجرا می‌شوند. پارامترها فقط از `configs/phase1.yaml`
 خوانده می‌شوند؛ seed ثابت است و اعداد گزارش با اجرای مجدد دقیقاً بازتولید می‌شوند.
