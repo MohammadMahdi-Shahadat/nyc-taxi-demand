@@ -13,7 +13,7 @@ __pycache__/
 venv/
 
 # فایل‌های واسط ساخت گزارش
-reports/phase1/build/
+reports/*/build/
 
 # سیستم‌عامل / ویرایشگر
 .DS_Store
