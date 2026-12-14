@@ -62,7 +62,8 @@ NUMERIC_TO_SCALE = ["lag_24", "lag_48", "lag_72", "lag_168", "lag_336", "roll_me
 
 def load_grid(cfg: dict, variant: str = "minimal") -> pd.DataFrame:
     """جدول متراکم ساعت × ناحیه؛ ساعت‌های بدون سفر = ۰؛ ساعت تغییر ساعت تابستانی = NaN."""
-    hz = pd.read_csv(cfg["phase_processed_dir"] / f"hourly_zone_counts_{variant}.csv.gz", parse_dates=["pickup_hour"])
+    # سری هدف همیشه خروجی زنجیره‌ی پاک‌سازی فاز ۲ است (مستقل از فازی که اجرا می‌شود)
+    hz = pd.read_csv(cfg["dataset"]["processed_dir"] / "phase2" / f"hourly_zone_counts_{variant}.csv.gz", parse_dates=["pickup_hour"])
     hours = pd.date_range(cfg["grid"]["start"], cfg["grid"]["end"], freq="h")
     grid = hz.pivot(index="pickup_hour", columns="PULocationID", values="trips").reindex(hours).fillna(0.0)
     grid.index.name = "pickup_hour"
@@ -115,8 +116,12 @@ def history_features(grid: pd.DataFrame, cfg: dict) -> dict:
     return out
 
 
-def zone_features(grid: pd.DataFrame, cfg: dict, masks: dict) -> tuple[pd.DataFrame, pd.DataFrame]:
-    """آماره‌های سطح ناحیه از بازه‌ی آموزش + آماره‌های سطح سفر (نمونه‌ی آموزش) + خوشه."""
+def zone_features(grid: pd.DataFrame, cfg: dict, masks: dict, cluster_series: pd.Series | None = None,
+                  trip_stats: pd.DataFrame | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """آماره‌های سطح ناحیه از بازه‌ی آموزش + آماره‌های سطح سفر (نمونه‌ی آموزش) + خوشه.
+
+    cluster_series / trip_stats اختیاری‌اند (فاز ۳ آن‌ها را به ازای هر fold می‌سازد)؛ در غیر این صورت از
+    فایل‌های فاز ۲ خوانده می‌شوند."""
     train = grid[masks["train"]]
     how = train.index.dayofweek * 24 + train.index.hour
     how_mean = train.groupby(how).mean()                       # ۱۶۸ × نواحی
@@ -125,7 +130,7 @@ def zone_features(grid: pd.DataFrame, cfg: dict, masks: dict) -> tuple[pd.DataFr
         "zone_zero_share": (train == 0).mean(),
     })
     zstat.index.name = "PULocationID"
-    trip = pd.read_csv(cfg["phase_processed_dir"] / "zone_trip_stats_train.csv", index_col=0)
+    trip = trip_stats if trip_stats is not None else pd.read_csv(cfg["phase_processed_dir"] / "zone_trip_stats_train.csv", index_col=0)
     zones = pd.read_csv(cfg["dataset"]["zone_lookup"]).set_index("LocationID")
     bor_codes = {b: i for i, b in enumerate(["Manhattan", "Queens", "Brooklyn", "Bronx", "Staten Island", "EWR", "Unknown"])}
     zstat["borough_code"] = zones["Borough"].reindex(zstat.index).fillna("Unknown").map(bor_codes)
@@ -139,7 +144,9 @@ def zone_features(grid: pd.DataFrame, cfg: dict, masks: dict) -> tuple[pd.DataFr
         zstat[c] = zstat.groupby("borough_code")[c].transform(lambda x: x.fillna(x.median()))
         zstat[c] = zstat[c].fillna(zstat[c].median())
     cl_path = cfg["phase_processed_dir"] / "zone_clusters.csv"
-    if cl_path.exists():
+    if cluster_series is not None:
+        zstat["zone_cluster"] = cluster_series.reindex(zstat.index).fillna(-1).astype(int)
+    elif cl_path.exists():
         cl = pd.read_csv(cl_path, index_col=0)["cluster"]
         zstat["zone_cluster"] = cl.reindex(zstat.index).fillna(-1).astype(int)
     else:
@@ -147,10 +154,10 @@ def zone_features(grid: pd.DataFrame, cfg: dict, masks: dict) -> tuple[pd.DataFr
     return zstat, how_mean
 
 
-def build_long_table(grid, cfg, masks):
+def build_long_table(grid, cfg, masks, cluster_series=None, trip_stats=None):
     temporal = temporal_features(grid.index, cfg)
     hist = history_features(grid, cfg)
-    zstat, how_mean = zone_features(grid, cfg, masks)
+    zstat, how_mean = zone_features(grid, cfg, masks, cluster_series, trip_stats)
     full_how = grid.index.dayofweek * 24 + grid.index.hour
     how_feat = how_mean.reindex(full_how)
     how_feat.index = grid.index

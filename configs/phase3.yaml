@@ -1,0 +1,52 @@
+# پیکربندی فاز ۳ — مدل‌سازی پیش‌بینانه و طراحی آزمایش
+# داده، پاک‌سازی و تعریف ویژگی‌ها از phase1/phase2 ارث برده می‌شود.
+
+inherits: phase2
+
+target:
+  name: "y"                       # تعداد سفر شروع‌شده از ناحیه‌ی z در ساعت h
+  horizon_hours: 24               # همه‌ی ویژگی‌های پویا تا ساعت h-24 در دسترس‌اند (پیش‌بینی روز بعد)
+
+# ارزیابی rolling-origin: برای هر برش، آموزش از train_start تا cutoff (شامل)، ارزیابی روی eval_days روز بعد.
+# هیچ آماره‌ای (مقیاس‌بندی، imputation، آماره‌های ناحیه‌ای، خوشه‌ها) از بعد از cutoff استفاده نمی‌شود.
+folds:
+  train_start: "2019-01-08"
+  cutoffs: ["2019-02-07", "2019-02-14", "2019-02-21", "2019-02-28", "2019-03-07"]
+  eval_days: 7
+
+# ارزیابی نهایی: آموزش روی ۸ ژانویه تا ۱۵ مارس (آموزش + اعتبارسنجی)، آزمون روی ۱۶ تا ۳۱ مارس (قفل تا پایان)
+final:
+  train_start: "2019-01-08"
+  train_end: "2019-03-15"
+  test_start: "2019-03-16"
+  test_end: "2019-03-31"
+
+selection_metric: "MAE"           # میانگین روی foldها؛ معیار ثانویه wMAPE
+
+models:
+  ridge_log:                      # خانواده‌ی خطی: Ridge روی log(1+y)
+    alphas: [0.1, 1.0, 10.0, 100.0]
+  poisson_glm:                    # خانواده‌ی GLM: رگرسیون پواسون با پیوند log
+    alphas: [0.0001, 0.001, 0.01, 0.1]
+  hgb_poisson:                    # gradient boosting با زیان پواسون — جست‌وجوی تصادفی
+    n_trials: 12
+    search_space:
+      learning_rate: [0.03, 0.05, 0.1]
+      max_leaf_nodes: [15, 31, 63, 127]
+      min_samples_leaf: [20, 50, 100, 200]
+      l2_regularization: [0.0, 0.1, 1.0]
+      max_iter: [200, 400]
+  random_forest:                  # خانواده‌ی bagging — بدون جست‌وجو (هزینه‌ی محاسباتی)
+    n_estimators: 60
+    max_depth: 16
+    min_samples_leaf: 20
+    max_features: 0.5
+
+bootstrap:
+  n_reps: 300
+  block: "day"                    # نمونه‌گیری مجدد روزها (نه ساعت‌ها) به دلیل وابستگی زمانی
+
+zone_clusters:
+  k: 3
+  min_mean_trips_per_hour: 1.0
+  n_pca_components: 10
