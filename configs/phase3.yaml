@@ -24,10 +24,12 @@ final:
 selection_metric: "MAE"           # میانگین روی foldها؛ معیار ثانویه wMAPE
 
 models:
-  ridge_log:                      # خانواده‌ی خطی: Ridge روی log(1+y)
+  ridge:                          # خانواده‌ی خطی: Ridge روی y خام
     alphas: [0.1, 1.0, 10.0, 100.0]
+  ridge_log:                      # همان مدل روی log(1+y) — فقط برای نشان دادن اثر بازتبدیل
+    alphas: [1.0]
   poisson_glm:                    # خانواده‌ی GLM: رگرسیون پواسون با پیوند log
-    alphas: [0.0001, 0.001, 0.01, 0.1]
+    alphas: [0.0001, 0.001, 0.01]
   hgb_poisson:                    # gradient boosting با زیان پواسون — جست‌وجوی تصادفی
     n_trials: 12
     search_space:
