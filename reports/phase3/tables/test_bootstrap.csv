@@ -1,0 +1,9 @@
+model,MAE_mean,MAE_ci_low,MAE_ci_high,wMAPE_mean,wMAPE_ci_low,wMAPE_ci_high,diff_vs_best,diff_ci_low,diff_ci_high,best_model
+poisson_glm,5.6395,5.4332,5.855,14.5913,14.135,15.0999,0.0,0.0,0.0,poisson_glm
+random_forest,5.7826,5.5681,5.9916,14.9612,14.5146,15.3794,0.1431,0.0001,0.2786,poisson_glm
+zone_how_mean,5.7926,5.4901,6.0462,14.9847,14.5902,15.3118,0.1531,-0.0244,0.3048,poisson_glm
+hgb_poisson,5.9889,5.7796,6.1753,15.497,14.8744,16.1242,0.3494,0.1642,0.5283,poisson_glm
+ridge_log,6.0102,5.7493,6.2592,15.549,15.0972,15.9755,0.3706,0.2039,0.5521,poisson_glm
+seasonal_naive,6.214,5.6647,6.8189,16.0764,14.7829,17.4207,0.5745,0.0759,1.1077,poisson_glm
+ridge,6.232,6.0074,6.4279,16.1247,15.6148,16.6608,0.5925,0.4606,0.7142,poisson_glm
+persistence_24,10.2727,8.0241,12.9073,26.6182,20.2828,34.5453,4.6331,2.3467,7.3497,poisson_glm

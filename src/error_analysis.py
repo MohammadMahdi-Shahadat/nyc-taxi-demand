@@ -89,8 +89,8 @@ def fig_test(tables, figs):
         ax.invert_yaxis()
         ax.set_xlabel(lab)
         ax.set_title(f"Test set (16–31 Mar): {lab} with 95% day-block bootstrap CI")
-        for i, v in enumerate(bs[m]):
-            ax.text(v, i, f" {v:.2f}", va="center", fontsize=8)
+        for i, (v, h) in enumerate(zip(bs[m], bs[hi])):
+            ax.text(h, i, f"  {v:.2f}", va="center", fontsize=8)
     save(fig, figs / "fig03_test_metrics_ci.png")
 
 
@@ -102,6 +102,8 @@ def fig_subgroups(tables, figs):
     for ax, (grp, title) in zip(axes.ravel(), groups):
         g = sg[(sg["group"] == grp) & (sg["model"].isin(models))]
         piv = g.pivot(index="value", columns="model", values="wMAPE_pct")[models]
+        if grp == "hour_band":
+            piv = piv.loc[["0-5", "6-9", "10-15", "16-19", "20-23"]]
         if grp == "borough":
             piv = piv.loc[[v for v in ["Manhattan", "Queens", "Brooklyn", "Bronx"] if v in piv.index]]
         piv.plot.bar(ax=ax, color=[COLORS[m] for m in models], width=0.8)

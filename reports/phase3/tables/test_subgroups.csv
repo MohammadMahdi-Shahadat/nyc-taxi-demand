@@ -1,0 +1,153 @@
+group,value,n,model,MAE,wMAPE_pct,bias
+zone_cluster,-1,55680,seasonal_naive,0.4116,115.6556,-0.0163
+zone_cluster,-1,55680,persistence_24,0.4416,124.1092,0.0024
+zone_cluster,-1,55680,zone_how_mean,0.3693,103.7796,-0.0201
+zone_cluster,-1,55680,hgb_poisson,0.381,107.0694,-0.0103
+zone_cluster,-1,55680,poisson_glm,0.4373,122.8871,-0.0049
+zone_cluster,-1,55680,random_forest,0.3838,107.8662,-0.0029
+zone_cluster,-1,55680,ridge,1.0947,307.638,0.9649
+zone_cluster,-1,55680,ridge_log,0.3692,103.7589,-0.0463
+zone_cluster,0,21504,seasonal_naive,22.7143,14.7736,6.5562
+zone_cluster,0,21504,persistence_24,36.1596,23.5186,3.0968
+zone_cluster,0,21504,zone_how_mean,21.919,14.2563,4.7747
+zone_cluster,0,21504,hgb_poisson,22.2875,14.4961,12.1254
+zone_cluster,0,21504,poisson_glm,20.9176,13.605,6.942
+zone_cluster,0,21504,random_forest,21.6492,14.0808,8.3224
+zone_cluster,0,21504,ridge,21.6152,14.0587,5.306
+zone_cluster,0,21504,ridge_log,22.8752,14.8783,6.6839
+zone_cluster,1,16512,seasonal_naive,2.6343,32.5933,0.3077
+zone_cluster,1,16512,persistence_24,3.1321,38.7527,0.1403
+zone_cluster,1,16512,zone_how_mean,2.3078,28.554,0.2539
+zone_cluster,1,16512,hgb_poisson,2.3832,29.487,0.6695
+zone_cluster,1,16512,poisson_glm,2.2606,27.9694,0.3632
+zone_cluster,1,16512,random_forest,2.399,29.6819,0.5831
+zone_cluster,1,16512,ridge,2.6258,32.4891,1.1859
+zone_cluster,1,16512,ridge_log,2.3212,28.7194,-0.0966
+zone_cluster,2,6528,seasonal_naive,10.4825,16.3752,1.4544
+zone_cluster,2,6528,persistence_24,25.9988,40.6138,-1.1091
+zone_cluster,2,6528,zone_how_mean,7.8527,12.267,-0.0336
+zone_cluster,2,6528,hgb_poisson,9.3085,14.5411,4.0193
+zone_cluster,2,6528,poisson_glm,8.2762,12.9286,1.5482
+zone_cluster,2,6528,random_forest,8.2235,12.8462,1.8821
+zone_cluster,2,6528,ridge,8.3424,13.032,0.8362
+zone_cluster,2,6528,ridge_log,8.016,12.5221,-0.1652
+borough,Bronx,16512,seasonal_naive,0.5442,106.1481,-0.0268
+borough,Bronx,16512,persistence_24,0.5815,113.4066,0.0021
+borough,Bronx,16512,zone_how_mean,0.4828,94.1614,-0.0145
+borough,Bronx,16512,hgb_poisson,0.4961,96.7684,0.0006
+borough,Bronx,16512,poisson_glm,0.5512,107.5034,0.0021
+borough,Bronx,16512,random_forest,0.4991,97.348,0.0057
+borough,Bronx,16512,ridge,1.105,215.5245,0.925
+borough,Bronx,16512,ridge_log,0.4751,92.6678,-0.0669
+borough,Brooklyn,23424,seasonal_naive,1.3156,58.8697,0.0261
+borough,Brooklyn,23424,persistence_24,1.5487,69.2991,0.0229
+borough,Brooklyn,23424,zone_how_mean,1.0553,47.2222,-0.1229
+borough,Brooklyn,23424,hgb_poisson,1.0953,49.0119,0.054
+borough,Brooklyn,23424,poisson_glm,1.12,50.1155,-0.0308
+borough,Brooklyn,23424,random_forest,1.0935,48.9297,-0.0011
+borough,Brooklyn,23424,ridge,1.5533,69.5073,0.8624
+borough,Brooklyn,23424,ridge_log,1.0605,47.4532,-0.3152
+borough,EWR,384,seasonal_naive,1.0,114.9701,0.0781
+borough,EWR,384,persistence_24,0.9661,111.0778,0.0495
+borough,EWR,384,zone_how_mean,0.7151,82.2189,-0.1726
+borough,EWR,384,hgb_poisson,0.7441,85.5436,-0.191
+borough,EWR,384,poisson_glm,0.765,87.9531,-0.1225
+borough,EWR,384,random_forest,0.7523,86.4868,-0.1524
+borough,EWR,384,ridge,1.259,144.7434,0.8326
+borough,EWR,384,ridge_log,0.7128,81.9459,-0.2754
+borough,Manhattan,26112,seasonal_naive,19.9996,14.7538,6.0257
+borough,Manhattan,26112,persistence_24,34.3322,25.3271,2.4054
+borough,Manhattan,26112,zone_how_mean,18.6025,13.7232,5.3415
+borough,Manhattan,26112,hgb_poisson,19.575,14.4406,11.5916
+borough,Manhattan,26112,poisson_glm,18.0042,13.2818,6.8551
+borough,Manhattan,26112,random_forest,18.6902,13.7879,8.352
+borough,Manhattan,26112,ridge,18.5851,13.7103,5.8667
+borough,Manhattan,26112,ridge_log,19.2581,14.2068,7.1877
+borough,Queens,26496,seasonal_naive,2.2885,21.9326,-0.1096
+borough,Queens,26496,persistence_24,3.0427,29.1601,-0.0603
+borough,Queens,26496,zone_how_mean,2.3505,22.5266,-1.1626
+borough,Queens,26496,hgb_poisson,2.0766,19.9016,-0.2446
+borough,Queens,26496,poisson_glm,2.2432,21.4983,-0.4991
+borough,Queens,26496,random_forest,2.1785,20.8778,-0.6585
+borough,Queens,26496,ridge,2.8555,27.3666,-0.1351
+borough,Queens,26496,ridge_log,2.5221,24.1714,-1.5417
+borough,Staten Island,7296,seasonal_naive,0.0326,178.5714,0.0019
+borough,Staten Island,7296,persistence_24,0.0348,190.9774,0.0003
+borough,Staten Island,7296,zone_how_mean,0.0388,212.8613,0.006
+borough,Staten Island,7296,hgb_poisson,0.0419,229.6863,0.009
+borough,Staten Island,7296,poisson_glm,0.0443,243.2869,0.0089
+borough,Staten Island,7296,random_forest,0.0421,230.7282,0.0093
+borough,Staten Island,7296,ridge,1.0303,5651.8628,1.0228
+borough,Staten Island,7296,ridge_log,0.0644,353.259,0.0323
+day_type,weekday,62640,seasonal_naive,5.8075,14.805,1.8591
+day_type,weekday,62640,persistence_24,8.3207,21.2119,-1.5021
+day_type,weekday,62640,zone_how_mean,5.8155,14.8254,1.7933
+day_type,weekday,62640,hgb_poisson,5.9825,15.2511,3.6115
+day_type,weekday,62640,poisson_glm,5.6853,14.4934,2.4473
+day_type,weekday,62640,random_forest,5.7597,14.6832,2.6407
+day_type,weekday,62640,ridge,6.3357,16.1514,2.7363
+day_type,weekday,62640,ridge_log,6.015,15.3339,2.0562
+day_type,weekend,37584,seasonal_naive,6.9047,18.2724,1.0163
+day_type,weekend,37584,persistence_24,13.3672,35.3745,4.1479
+day_type,weekend,37584,zone_how_mean,5.7736,15.2789,-0.181
+day_type,weekend,37584,hgb_poisson,6.0095,15.9032,1.8955
+day_type,weekend,37584,poisson_glm,5.5712,14.7434,0.3143
+day_type,weekend,37584,random_forest,5.8382,15.4499,0.9393
+day_type,weekend,37584,ridge,6.0324,15.9638,0.5712
+day_type,weekend,37584,ridge_log,6.0224,15.9374,0.2575
+hour_band,0-5,25056,seasonal_naive,3.4519,21.3797,0.6409
+hour_band,0-5,25056,persistence_24,8.1642,50.5657,-0.8906
+hour_band,0-5,25056,zone_how_mean,2.6732,16.5563,-0.4689
+hour_band,0-5,25056,hgb_poisson,3.2665,20.231,1.5825
+hour_band,0-5,25056,poisson_glm,2.7697,17.1542,-0.0669
+hour_band,0-5,25056,random_forest,2.711,16.7911,0.1642
+hour_band,0-5,25056,ridge,3.3796,20.9318,0.4932
+hour_band,0-5,25056,ridge_log,2.6802,16.6001,-0.5234
+hour_band,6-9,16704,seasonal_naive,5.5277,16.9102,2.103
+hour_band,6-9,16704,persistence_24,10.4635,32.0099,1.712
+hour_band,6-9,16704,zone_how_mean,5.5133,16.8663,2.5098
+hour_band,6-9,16704,hgb_poisson,5.698,17.4313,3.4529
+hour_band,6-9,16704,poisson_glm,5.4455,16.6588,2.9002
+hour_band,6-9,16704,random_forest,5.6441,17.2665,3.1812
+hour_band,6-9,16704,ridge,5.9021,18.0557,3.3784
+hour_band,6-9,16704,ridge_log,5.5142,16.8692,2.3021
+hour_band,10-15,25056,seasonal_naive,7.3343,15.5257,1.9258
+hour_band,10-15,25056,persistence_24,8.2493,17.4626,0.0902
+hour_band,10-15,25056,zone_how_mean,6.8565,14.5141,2.3566
+hour_band,10-15,25056,hgb_poisson,6.7797,14.3516,3.7198
+hour_band,10-15,25056,poisson_glm,6.6568,14.0914,2.9737
+hour_band,10-15,25056,random_forest,6.8169,14.4305,3.2046
+hour_band,10-15,25056,ridge,7.1085,15.0476,3.0793
+hour_band,10-15,25056,ridge_log,7.2051,15.2521,2.7167
+hour_band,16-19,16704,seasonal_naive,7.5562,13.7477,1.9887
+hour_band,16-19,16704,persistence_24,11.3039,20.5665,1.081
+hour_band,16-19,16704,zone_how_mean,7.856,14.2933,2.9172
+hour_band,16-19,16704,hgb_poisson,7.7865,14.1669,4.5009
+hour_band,16-19,16704,poisson_glm,7.5544,13.7446,3.7207
+hour_band,16-19,16704,random_forest,7.8893,14.3539,3.9268
+hour_band,16-19,16704,ridge,8.1126,14.7601,3.6262
+hour_band,16-19,16704,ridge_log,8.5011,15.4669,3.8418
+hour_band,20-23,16704,seasonal_naive,8.0506,16.2993,1.3165
+hour_band,20-23,16704,persistence_24,14.8912,30.1486,2.1075
+hour_band,20-23,16704,zone_how_mean,7.1349,14.4453,-1.9408
+hour_band,20-23,16704,hgb_poisson,7.4019,14.9858,1.9008
+hour_band,20-23,16704,poisson_glm,6.7155,13.596,-1.0967
+hour_band,20-23,16704,random_forest,6.9094,13.9887,-0.1452
+hour_band,20-23,16704,ridge,7.5847,15.3559,-0.8171
+hour_band,20-23,16704,ridge_log,7.2633,14.7052,-1.1438
+week,Mar 16-23,50112,seasonal_naive,6.9808,17.5771,2.2341
+week,Mar 16-23,50112,persistence_24,10.796,27.1834,0.595
+week,Mar 16-23,50112,zone_how_mean,5.9212,14.9091,0.4157
+week,Mar 16-23,50112,hgb_poisson,6.0048,15.1195,2.3794
+week,Mar 16-23,50112,poisson_glm,5.8587,14.7518,1.4316
+week,Mar 16-23,50112,random_forest,5.84,14.7048,1.4352
+week,Mar 16-23,50112,ridge,6.2918,15.8424,1.2672
+week,Mar 16-23,50112,ridge_log,6.0238,15.1676,0.7662
+week,Mar 24-31,50112,seasonal_naive,5.4572,14.491,0.852
+week,Mar 24-31,50112,persistence_24,9.6303,25.5726,0.6383
+week,Mar 24-31,50112,zone_how_mean,5.6784,15.0784,1.6902
+week,Mar 24-31,50112,hgb_poisson,5.9805,15.8806,3.5566
+week,Mar 24-31,50112,poisson_glm,5.4263,14.4091,1.8632
+week,Mar 24-31,50112,random_forest,5.7382,15.2374,2.5702
+week,Mar 24-31,50112,ridge,6.152,16.3361,2.5815
+week,Mar 24-31,50112,ridge_log,6.0117,15.9635,1.9972

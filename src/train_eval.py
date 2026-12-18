@@ -8,7 +8,8 @@
   3. ablation ویژگی‌ها (فقط برای بهترین مدل)، حساسیت به نسخه‌ی پاک‌سازی (حداقلی/سخت‌گیرانه)،
      و bootstrap بلوکی روزانه برای فاصله‌ی اطمینان معیارها و تفاوت مدل‌ها.
 
-اجرا:  python -m src.train_eval        (حدود ۳۰ تا ۴۰ دقیقه روی ۲ هسته)
+اجرا:  python -m src.train_eval                 (حدود ۲۰ تا ۲۵ دقیقه روی ۲ هسته)
+       python -m src.train_eval --reuse-search  (فقط ارزیابی نهایی، با نتایج جست‌وجوی ذخیره‌شده)
 """
 
 import itertools
@@ -93,7 +94,10 @@ def select_best(res: pd.DataFrame, cfg: dict, tables) -> dict:
     agg = agg.sort_values(["family", f"{metric}_mean"])
     agg.round(4).to_csv(tables / "hparam_search_summary.csv", index=False)
     best = {}
+    model_families = set(candidate_configs(cfg))        # خط‌مبناهای قاعده‌ای پیکربندی ندارند
     for fam, g in agg.groupby("family"):
+        if fam not in model_families:
+            continue
         row = g.sort_values(f"{metric}_mean").iloc[0]
         best[fam] = json.loads(row["config"])
     with open(tables / "best_configs.json", "w") as f:
@@ -175,14 +179,20 @@ def main():
     grid = load_grid(cfg)
 
     # ---------- ۱. rolling-origin + جست‌وجو ----------
-    log("ساخت برش‌ها")
-    folds = list(rolling_folds(grid, cfg))
-    pd.DataFrame([{k: v for k, v in fd.items() if k not in ("train", "eval")} | {"n_train": len(fd["train"]), "n_eval": len(fd["eval"])}
-                  for fd in folds]).to_csv(tables / "folds.csv", index=False)
-    res = rolling_search(folds, cfg, tables)
+    # با --reuse-search، نتایج جست‌وجوی قبلی (hparam_search.csv) خوانده می‌شود و فقط ارزیابی نهایی تکرار می‌شود
+    import sys
+    if "--reuse-search" in sys.argv and (tables / "hparam_search.csv").exists():
+        log("استفاده از نتایج جست‌وجوی ذخیره‌شده")
+        res = pd.read_csv(tables / "hparam_search.csv")
+    else:
+        log("ساخت برش‌ها")
+        folds = list(rolling_folds(grid, cfg))
+        pd.DataFrame([{k: v for k, v in fd.items() if k not in ("train", "eval")} | {"n_train": len(fd["train"]), "n_eval": len(fd["eval"])}
+                      for fd in folds]).to_csv(tables / "folds.csv", index=False)
+        res = rolling_search(folds, cfg, tables)
+        del folds
     best = select_best(res, cfg, tables)
     log(f"بهترین پیکربندی‌ها: {best}")
-    del folds
 
     # ---------- ۲. ارزیابی نهایی (test قفل‌شده تا این‌جا) ----------
     log("تقسیم نهایی")
